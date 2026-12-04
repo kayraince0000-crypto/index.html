@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biyo-Elektrokinetik Toprak Remediasyonu (BEK) | Teknik Strateji ve Hibrit Sistemler</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        accent: 'var(--accent-color)',
+                        earth: {
+                            50: '#f7f8f6',
+                            100: '#eef1ec',
+                            200: '#dce2d7',
+                            600: '#4a5d3f',
+                            700: '#3b4b32',
+                            800: '#2d3a26',
+                            900: '#1f291a',
+                        },
+                        bio: {
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        copper: {
+                            500: '#d97706',
+                            600: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --accent-color: #10b981;
+            --accent-glow: rgba(16, 185, 129, 0.45);
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 4px; }
+
+        /* Dinamik Vurgu Rengi Yardımcıları */
+        .bg-dynamic-accent { background-color: var(--accent-color) !important; }
+        .text-dynamic-accent { color: var(--accent-color) !important; }
+        .border-dynamic-accent { border-color: var(--accent-color) !important; }
+
+        /* Iron Man Ark Reaktörü Animasyonları */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        @keyframes reactorPulse {
+            0%, 100% { box-shadow: 0 0 25px #00f0ff, inset 0 0 20px #00f0ff; transform: scale(1); }
+            50% { box-shadow: 0 0 55px #38bdf8, inset 0 0 35px #7dd3fc; transform: scale(1.04); }
+        }
+        @keyframes kyrGlow {
+            0% { opacity: 0; transform: scale(0.8); filter: blur(8px); }
+            30% { opacity: 1; transform: scale(1.05); filter: blur(0px); }
+            100% { opacity: 1; transform: scale(1); text-shadow: 0 0 20px #38bdf8, 0 0 40px #0284c7; }
+        }
+        @keyframes progressFill {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        .arc-ring-outer { animation: spinSlow 8s linear infinite; }
+        .arc-ring-inner { animation: spinReverse 5s linear infinite; }
+        .arc-core { animation: reactorPulse 2s ease-in-out infinite; }
+        .kyr-text-anim { animation: kyrGlow 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .loader-bar-anim { animation: progressFill 4.8s linear forwards; }
+
+        /* Simülasyon Akış Animasyonları */
+        @keyframes flowRight {
+            0% { transform: translateX(-100%); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(400%); opacity: 0; }
+        }
+        @keyframes flowLeft {
+            0% { transform: translateX(400%); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(-100%); opacity: 0; }
+        }
+        .animate-cation { animation: flowRight 3s infinite linear; }
+        .animate-anion { animation: flowLeft 3.5s infinite linear; }
+
+        /* Rastgele Düzen (Shuffle) Geçiş Efekti */
+        .layout-transition {
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300">
+
+    <!-- 5 Saniyelik Iron Man Ark Reaktörü Başlangıç Ekranı (KYR) -->
+    <div id="arc-splash-screen" class="fixed inset-0 z-[100] bg-slate-950 flex flex-col items-center justify-center transition-opacity duration-700 select-none">
+        <!-- Arka Plan Izgara ve Işıma -->
+        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#0ea5e9 1px, transparent 1px); background-size: 28px 28px;"></div>
+        <div class="absolute w-96 h-96 bg-sky-500/20 rounded-full blur-3xl"></div>
+
+        <!-- Ark Reaktörü Gövdesi -->
+        <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+            <!-- Dış Mekanik Halka (10 Bakır/Siyan Bobin Segmenti) -->
+            <svg class="arc-ring-outer absolute inset-0 w-full h-full text-sky-400" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="14 6" opacity="0.6"/>
+                <circle cx="100" cy="100" r="82" fill="none" stroke="#38bdf8" stroke-width="8" stroke-dasharray="22 14.5" opacity="0.85"/>
+                <circle cx="100" cy="100" r="70" fill="none" stroke="#bae6fd" stroke-width="1.5"/>
+            </svg>
+
+            <!-- İç Dönen Enerji Halkası -->
+            <svg class="arc-ring-inner absolute w-44 h-44 sm:w-48 sm:h-48 text-cyan-300" viewBox="0 0 160 160">
+                <circle cx="80" cy="80" r="68" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="30 12 8 12"/>
+                <polygon points="80,18 134,112 26,112" fill="none" stroke="#7dd3fc" stroke-width="2" opacity="0.7"/>
+            </svg>
+
+            <!-- Parlayan Çekirdek ve KYR Yazısı -->
+            <div class="arc-core relative w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-gradient-to-br from-sky-900 via-cyan-800 to-slate-950 border-2 border-cyan-300 flex flex-col items-center justify-center z-10">
+                <span class="kyr-text-anim font-display text-3xl sm:text-4xl font-extrabold tracking-widest text-white">KYR</span>
+                <span class="text-[9px] uppercase tracking-[0.25em] text-cyan-300 mt-1 font-semibold">BEK CORE</span>
+            </div>
+        </div>
+
+        <!-- Alt İlerleme Çubuğu ve Bilgi -->
+        <div class="mt-8 w-64 sm:w-80 text-center z-10">
+            <div class="flex justify-between text-[11px] font-mono text-sky-300 mb-1.5">
+                <span>SİSTEM BAŞLATILIYOR...</span>
+                <span id="splash-timer">5.0s</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden border border-sky-500/30">
+                <div class="loader-bar-anim h-full bg-gradient-to-r from-sky-500 via-cyan-300 to-white"></div>
+            </div>
+            <button onclick="closeSplash()" class="mt-5 text-xs text-slate-400 hover:text-cyan-300 underline underline-offset-4 transition">
+                Animasyonu Geç &rarr;
+            </button>
+        </div>
+    </div>
+
+    <!-- Üst Navigasyon ve Kontrol Merkezi -->
+    <nav class="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 gap-2">
+                <!-- Marka / Logo -->
+                <div class="flex items-center space-x-3 shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-dynamic-accent flex items-center justify-center text-white shadow-md transition-colors">
+                        <i class="fa-solid fa-bolt-lightning text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-slate-900 dark:text-white tracking-tight text-lg block leading-none">KYR • BEK</span>
+                        <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Akıllı Toprak Islahı</span>
+                    </div>
+                </div>
+                
+                <!-- Masaüstü Menü Linkleri -->
+                <div class="hidden xl:flex space-x-5 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#ozet-rehber" class="hover:text-dynamic-accent transition">Basit Rehber</a>
+                    <a href="#infografikler" class="hover:text-dynamic-accent transition">Grafikler & Şemalar</a>
+                    <a href="#mekanizmalar" class="hover:text-dynamic-accent transition">Kütle Transferi</a>
+                    <a href="#parametreler" class="hover:text-dynamic-accent transition">Optimizasyon & pH</a>
+                    <a href="#inovasyonlar" class="hover:text-dynamic-accent transition">Biyo-Nano & SMFC</a>
+                    <a href="#veriler" class="hover:text-dynamic-accent transition">Veriler</a>
+                </div>
+
+                <!-- Kişiselleştirme Araç Çubuğu (Yeniden Başlat, Tema, Renk Slotu, Rastgele Düzen) -->
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <!-- Yeniden Başlatma Tuşu -->
+                    <button onclick="restartSystem()" title="Sistemi ve Ark Reaktörü Açılışını Yeniden Başlat" class="px-2.5 sm:px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-600 dark:text-sky-300 text-xs font-semibold flex items-center gap-1.5 border border-sky-500/30 transition active:scale-95">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span class="hidden md:inline">Yeniden Başlat</span>
+                    </button>
+
+                    <!-- Rastgele Düzen Tuşu -->
+                    <button onclick="shuffleLayout()" title="Sayfa Düzenini Rastgele Değiştir" class="px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 border border-slate-200 dark:border-slate-700 transition active:scale-95">
+                        <i class="fa-solid fa-shuffle text-dynamic-accent"></i>
+                        <span class="hidden sm:inline">Düzeni Karıştır</span>
+                    </button>
+
+                    <!-- Direk Renk Ayarlama Slotu -->
+                    <label title="Site Vurgu Rengini Seç" class="cursor-pointer flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
+                        <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 hidden lg:inline">Renk:</span>
+                        <input type="color" id="accent-color-picker" value="#10b981" class="w-6 h-6 rounded-lg border-0 bg-transparent cursor-pointer p-0">
+                    </label>
+
+                    <!-- Koyu / Açık Tema Tuşu -->
+                    <button onclick="toggleTheme()" id="theme-toggle-btn" title="Koyu / Açık Tema Değiştir" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 flex items-center justify-center border border-slate-200 dark:border-slate-700 transition">
+                        <i id="theme-icon" class="fa-solid fa-moon"></i>
+                    </button>
+
+                    <!-- Mobil Menü Butonu -->
+                    <button id="mobile-menu-btn" class="xl:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil Menü Açılır Panel -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="#ozet-rehber" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200">1. Karmaşasız Basit Rehber</a>
+            <a href="#infografikler" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200">2. Teknik Grafikler ve Sistem Şemaları</a>
+            <a href="#mekanizmalar" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200">3. Kütle Transfer Mekanizmaları</a>
+            <a href="#parametreler" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200">4. Voltaj & pH Krizi Yönetimi</a>
+            <a href="#inovasyonlar" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200">5. Biyo-Nano Arayüz & SMFC</a>
+            <a href="#veriler" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200">6. Karşılaştırmalı Performans</a>
+            <a href="#saha" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200">7. Saha Riskleri & Kalıcılık</a>
+        </div>
+    </nav>
+
+    <!-- Hero Bölümü -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-earth-900 to-slate-950 text-white py-14 lg:py-20">
+        <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(var(--accent-color) 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-dynamic-accent text-xs font-bold tracking-wide uppercase">
+                        <i class="fa-solid fa-seedling"></i>
+                        <span>KYR Teknik Strateji & Mühendislik Sentezi</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">
+                        Toprağı Kazmadan Temizleyen Teknoloji: <span class="text-dynamic-accent">Biyo-Elektrokinetik</span> Sistemler
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Killi zeminlere hapsolmuş ağır metalleri (<strong class="text-white">Cd, Cr, Pb, As</strong>) ve petrol türevlerini (<strong class="text-white">TPH, PAH</strong>), düşük voltajlı elektrik akımı, faydalı bakteriler ve manyetik karbon bariyerlerle yerinde temizleyen çevre dostu mühendislik çözümü.
+                    </p>
+                    
+                    <!-- Özet İstatistik Kartları -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-2">
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/10">
+                            <div class="text-2xl sm:text-3xl font-display font-bold text-dynamic-accent">%80'e</div>
+                            <div class="text-xs text-slate-300 mt-1">Varan Enerji Tasarrufu (4.8–13 kWh/m³)</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/10">
+                            <div class="text-2xl sm:text-3xl font-display font-bold text-amber-400">&gt;%90</div>
+                            <div class="text-xs text-slate-300 mt-1">Hibrit PRB-BEK TPH Giderim Verimi</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/10">
+                            <div class="text-2xl sm:text-3xl font-display font-bold text-sky-400">1.0 V/cm</div>
+                            <div class="text-xs text-slate-300 mt-1">Optimum Mikrobiyal Voltaj Eşiği</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- İnteraktif Toprak Matrisi Simülasyon Kartı -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-6 shadow-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-semibold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-microchip text-dynamic-accent"></i> Canlı EK-PRB Simülasyonu
+                            </h3>
+                            <span id="sim-status-badge" class="text-xs px-2.5 py-1 rounded-full bg-white/10 text-dynamic-accent font-medium">Sistem Aktif</span>
+                        </div>
+
+                        <!-- Görsel Simülasyon Alanı -->
+                        <div class="relative h-56 rounded-xl bg-gradient-to-r from-amber-950/60 via-stone-800 to-sky-950/60 border border-slate-600 overflow-hidden p-4 flex flex-col justify-between">
+                            <div class="absolute left-3 top-3 bottom-3 w-3 bg-gradient-to-b from-red-500 to-amber-600 rounded-full flex items-center justify-center shadow-lg" title="Anot (+)">
+                                <span class="text-[10px] font-bold text-white">+</span>
+                            </div>
+                            <div class="absolute right-3 top-3 bottom-3 w-3 bg-gradient-to-b from-blue-500 to-cyan-600 rounded-full flex items-center justify-center shadow-lg" title="Katot (-)">
+                                <span class="text-[10px] font-bold text-white">-</span>
+                            </div>
+
+                            <div id="prb-barrier" class="absolute left-1/2 -translate-x-1/2 top-2 bottom-2 w-6 bg-emerald-900/70 border-x border-dashed border-dynamic-accent flex flex-col items-center justify-center transition-all duration-300">
+                                <span class="text-[9px] text-emerald-300 font-bold -rotate-90 whitespace-nowrap">Fe₃O₄-GO PRB</span>
+                            </div>
+
+                            <div class="z-10 pl-6 pr-6 space-y-4 my-auto">
+                                <div class="relative h-6 flex items-center">
+                                    <span class="text-[10px] text-amber-300 font-mono mr-2">Elektromigrasyon:</span>
+                                    <div class="animate-cation inline-flex items-center gap-1 bg-amber-500 text-slate-950 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                                        Cd²⁺ / Pb²⁺ <i class="fa-solid fa-arrow-right"></i>
+                                    </div>
+                                </div>
+                                <div class="relative h-6 flex items-center">
+                                    <span class="text-[10px] text-sky-300 font-mono mr-2">Anyon Göçü:</span>
+                                    <div class="animate-anion inline-flex items-center gap-1 bg-sky-400 text-slate-950 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                                        <i class="fa-solid fa-arrow-left"></i> Cr₂O₇²⁻
+                                    </div>
+                                </div>
+                                <div class="relative h-6 flex items-center">
+                                    <span class="text-[10px] text-emerald-300 font-mono mr-2">Biyo-Yıkım (EET):</span>
+                                    <div class="inline-flex items-center gap-1.5 bg-dynamic-accent text-slate-950 font-bold text-[10px] px-2.5 py-0.5 rounded-full">
+                                        <i class="fa-solid fa-bacterium"></i> Geobacter &rarr; e⁻
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between text-[10px] text-slate-400 px-5">
+                                <span>Asit Cephesi (H⁺)</span>
+                                <span>Alkali Cephesi (OH⁻)</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 grid grid-cols-2 gap-2 text-xs">
+                            <button onclick="togglePRB()" id="btn-prb" class="py-2 px-3 rounded-lg bg-dynamic-accent text-slate-950 font-bold transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-shield-halved"></i> PRB Bariyeri: Açık
+                            </button>
+                            <button onclick="togglePulse()" id="btn-pulse" class="py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition flex items-center justify-center gap-1.5 border border-slate-600">
+                                <i class="fa-solid fa-wave-square"></i> Asimetrik AC Modu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dinamik Sıralanabilir Ana İçerik Kapsayıcısı -->
+    <main id="dynamic-sections-container" class="flex flex-col">
+
+        <!-- YENİ BÖLÜM: Karmaşayı Önleyen 3 Adımlı Basit Rehber -->
+        <section id="ozet-rehber" class="layout-section py-12 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 transition-colors">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                    <div>
+                        <span class="text-dynamic-accent font-bold text-xs uppercase tracking-widest">Hızlı Kavrama Rehberi</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Bu Teknoloji Nasıl Çalışır? (3 Basit Adımda)</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md">
+                        Teknik terimlere boğulmadan sistemin temel mantığını buradan inceleyebilir, detaylar için aşağıdaki modüllere geçebilirsiniz.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 relative">
+                        <span class="w-8 h-8 rounded-full bg-dynamic-accent text-slate-950 font-display font-bold flex items-center justify-center text-sm mb-4">1</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Elektrikle Harekete Geçirme</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Sıkı killi toprağa yerleştirilen elektrotlara düşük voltaj (<strong>1.0 V/cm</strong>) verilir. Bu akım, suyun ve ağır metallerin gözenekler içinde hareket etmesini sağlar.
+                        </p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 relative">
+                        <span class="w-8 h-8 rounded-full bg-dynamic-accent text-slate-950 font-display font-bold flex items-center justify-center text-sm mb-4">2</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Bakterilerle Parçalama</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            <em>Geobacter</em> gibi elektroaktif bakteriler elektrik akımından güç alarak petrol ve hidrokarbon atıklarını zararsız bileşenlere parçalar ve hatta elektrik üretir (SMFC).
+                        </p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 relative">
+                        <span class="w-8 h-8 rounded-full bg-dynamic-accent text-slate-950 font-display font-bold flex items-center justify-center text-sm mb-4">3</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Karbon Tuzakla Yakalama</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Harekete geçen ağır metaller, toprağa yerleştirilen biyokömür ve manyetik grafen oksit (<strong>Fe₃O₄-GO</strong>) bariyerlerinde mıknatıs gibi tutulur; atıksu oluşmaz.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- YENİ BÖLÜM: Kaynak Dosyalardaki Teknik Grafikler ve İnfografik Şemaları -->
+        <section id="infografikler" class="layout-section py-16 bg-slate-100/70 dark:bg-slate-900/40 border-b border-slate-200 dark:border-slate-800 transition-colors">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                    <div>
+                        <span class="text-dynamic-accent font-bold text-xs uppercase tracking-widest">Görsel Teknik Atlas</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Kaynak Grafikler ve Sistem Mimarisi Şemaları</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md">
+                        Paylaştığınız teknik belgelerdeki 6 temel sistem şemasını yüksek çözünürlüklü vektör infografikler olarak inceleyebilir, üzerine tıklayarak tam ekran büyütebilirsiniz.
+                    </p>
+                </div>
+
+                <!-- 6 Grafik Kartı Izgarası -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Grafik 1: Düşük Geçirgenlikli Kilde Elektrokinetik İyileştirme -->
+                    <div onclick="openGraphicModal('graphic-1')" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-dynamic-accent transition">
+                        <div class="relative bg-slate-950 p-3 aspect-[16/10] flex items-center justify-center overflow-hidden">
+                            <svg id="graphic-1" viewBox="0 0 600 370" class="w-full h-full rounded-xl">
+                                <rect width="600" height="370" fill="#0f172a"/>
+                                <text x="300" y="26" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">Düşük Geçirgenlikli Kilde Elektrokinetik İyileştirme</text>
+                                <!-- DC Güç Kaynağı -->
+                                <rect x="235" y="40" width="130" height="28" rx="6" fill="#334155" stroke="#94a3b8"/>
+                                <text x="300" y="58" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">DC Güç Kaynağı</text>
+                                <path d="M235 54 H95 V85" fill="none" stroke="#ef4444" stroke-width="3"/>
+                                <path d="M365 54 H505 V85" fill="none" stroke="#38bdf8" stroke-width="3"/>
+                                <!-- Toprak Katmanları -->
+                                <rect x="30" y="95" width="540" height="240" rx="8" fill="#452c1e"/>
+                                <rect x="30" y="155" width="540" height="60" fill="#5c3a21"/>
+                                <rect x="30" y="215" width="540" height="65" fill="#3f2618"/>
+                                <!-- Asidik ve Alkali Bölgeler -->
+                                <ellipse cx="95" cy="210" rx="48" ry="95" fill="#ef4444" opacity="0.28"/>
+                                <ellipse cx="505" cy="210" rx="48" ry="95" fill="#38bdf8" opacity="0.28"/>
+                                <text x="95" y="320" fill="#fca5a5" font-size="10" font-weight="bold" text-anchor="middle">Asidik Bölge (pH ≈ 2–4)</text>
+                                <text x="505" y="320" fill="#7dd3fc" font-size="10" font-weight="bold" text-anchor="middle">Alkali Bölge (pH ≈ 9–12)</text>
+                                <!-- Anot ve Katot -->
+                                <rect x="87" y="80" width="16" height="215" rx="4" fill="#94a3b8" stroke="#e2e8f0"/>
+                                <circle cx="95" cy="72" r="11" fill="#dc2626"/><text x="95" y="76" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">+</text>
+                                <rect x="497" y="80" width="16" height="215" rx="4" fill="#94a3b8" stroke="#e2e8f0"/>
+                                <circle cx="505" cy="72" r="11" fill="#0284c7"/><text x="505" y="76" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">-</text>
+                                <!-- 3 Taşınım Oku -->
+                                <rect x="150" y="122" width="300" height="24" rx="12" fill="#f59e0b" opacity="0.25"/>
+                                <text x="300" y="138" fill="#fcd34d" font-size="11" font-weight="bold" text-anchor="middle">Elektromigrasyon (Pb²⁺, Cd²⁺, As³⁺) &rarr;</text>
+                                <rect x="150" y="182" width="300" height="24" rx="12" fill="#0ea5e9" opacity="0.25"/>
+                                <text x="300" y="198" fill="#7dd3fc" font-size="11" font-weight="bold" text-anchor="middle">Elektro-osmoz (Gözenek Sıvısı Akışı) &rarr;</text>
+                                <rect x="150" y="242" width="300" height="24" rx="12" fill="#10b981" opacity="0.25"/>
+                                <text x="300" y="258" fill="#6ee7b7" font-size="11" font-weight="bold" text-anchor="middle">Elektroforez (Yüklü Kolloidler) &rarr;</text>
+                                <!-- Hidroksit Çökelmesi -->
+                                <polygon points="465,295 480,265 495,295" fill="#e2e8f0"/>
+                                <polygon points="485,295 502,258 518,295" fill="#cbd5e1"/>
+                                <text x="435" y="286" fill="#f8fafc" font-size="9" font-weight="bold" text-anchor="end">Mineral Çökelmesi</text>
+                            </svg>
+                            <span class="absolute bottom-2 right-2 bg-slate-900/80 text-white text-[10px] px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition"><i class="fa-solid fa-expand mr-1"></i>Büyüt</span>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-sm text-slate-900 dark:text-white">1. Killi Toprakta Elektrokinetik Taşınım</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Anot-katot arası elektromigrasyon, elektro-osmoz, elektroforez ve katodik hidroksit çökelmesi.</p>
+                        </div>
+                    </div>
+
+                    <!-- Grafik 2: Elektroaktif Biyofilm ve Nanokompozit Sistemi -->
+                    <div onclick="openGraphicModal('graphic-2')" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-dynamic-accent transition">
+                        <div class="relative bg-slate-950 p-3 aspect-[16/10] flex items-center justify-center overflow-hidden">
+                            <svg id="graphic-2" viewBox="0 0 600 370" class="w-full h-full rounded-xl">
+                                <defs>
+                                    <radialGradient id="bioGrad" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#0284c7" stop-opacity="0.35"/>
+                                        <stop offset="100%" stop-color="#090d16" stop-opacity="1"/>
+                                    </radialGradient>
+                                </defs>
+                                <rect width="600" height="370" fill="url(#bioGrad)"/>
+                                <text x="300" y="26" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">Elektroaktif Biyofilm ve Fe₃O₄-GO Nanokompozit Arayüzü</text>
+                                <!-- İletken Anot Elektrot -->
+                                <rect x="35" y="45" width="42" height="285" rx="6" fill="#334155" stroke="#38bdf8" stroke-width="2"/>
+                                <text x="56" y="190" fill="#e0f2fe" font-size="11" font-weight="bold" text-anchor="middle" transform="rotate(-90 56 190)">İletken Elektrot (Anot)</text>
+                                <!-- Grafen Oksit (GO) Tabakaları -->
+                                <path d="M250 110 Q380 80 550 120 L550 155 Q380 115 250 145 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+                                <path d="M240 185 Q380 155 560 195 L560 230 Q380 190 240 220 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+                                <path d="M250 260 Q390 230 550 270 L550 300 Q390 260 250 290 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+                                <!-- Manyetit (Fe3O4) Nanoparçacıkları -->
+                                <circle cx="310" cy="122" r="8" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+                                <circle cx="390" cy="112" r="9" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+                                <circle cx="475" cy="128" r="8" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+                                <circle cx="340" cy="195" r="9" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+                                <circle cx="445" cy="192" r="8" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+                                <circle cx="365" cy="268" r="8" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+                                <!-- Geobacter Bakterileri -->
+                                <rect x="115" y="85" width="85" height="34" rx="17" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2" transform="rotate(18 155 102)"/>
+                                <rect x="130" y="165" width="90" height="36" rx="18" fill="#0284c7" stroke="#bae6fd" stroke-width="2" transform="rotate(-12 175 183)"/>
+                                <rect x="120" y="245" width="85" height="34" rx="17" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2" transform="rotate(10 162 262)"/>
+                                <!-- EET Elektron Transfer Yolu -->
+                                <path d="M460 128 C340 145, 220 120, 77 110" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 4"/>
+                                <path d="M445 192 C320 205, 210 185, 77 185" fill="none" stroke="#f59e0b" stroke-width="3"/>
+                                <circle cx="235" cy="192" r="11" fill="#f59e0b"/><text x="235" y="196" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">e⁻</text>
+                                <circle cx="115" cy="185" r="11" fill="#f59e0b"/><text x="115" y="189" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">e⁻</text>
+                                <!-- Etiketler -->
+                                <rect x="330" y="45" width="230" height="36" rx="6" fill="#0f172a" stroke="#38bdf8"/>
+                                <text x="445" y="61" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">Manyetit-Grafen Oksit (Fe₃O₄-GO)</text>
+                                <text x="445" y="74" fill="#7dd3fc" font-size="9" text-anchor="middle">EPS Etkileşimi & Yüksek Adsorpsiyon</text>
+                                <text x="175" y="335" fill="#fcd34d" font-size="11" font-weight="bold" text-anchor="middle">Hücre Dışı Elektron Transferi (EET)</text>
+                            </svg>
+                            <span class="absolute bottom-2 right-2 bg-slate-900/80 text-white text-[10px] px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition"><i class="fa-solid fa-expand mr-1"></i>Büyüt</span>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-sm text-slate-900 dark:text-white">2. Elektroaktif Biyofilm & Fe₃O₄-GO</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Geobacter türlerinin EPS matrisi ve grafen oksit tabakaları üzerinden anoda elektron aktarımı.</p>
+                        </div>
+                    </div>
+
+                    <!-- Grafik 3: Geleneksel Yöntemlere Karşı BEK Remediasyonu -->
+                    <div onclick="openGraphicModal('graphic-3')" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-dynamic-accent transition">
+                        <div class="relative bg-slate-950 p-3 aspect-[16/10] flex items-center justify-center overflow-hidden">
+                            <svg id="graphic-3" viewBox="0 0 600 370" class="w-full h-full rounded-xl">
+                                <rect width="600" height="370" fill="#f8fafc"/>
+                                <rect x="60" y="12" width="480" height="30" rx="15" fill="#143d2b"/>
+                                <text x="300" y="32" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">Geleneksel Yöntemler vs. Biyo-Elektrokinetik (BEK)</text>
+                                <!-- Sol Taraf: Geleneksel -->
+                                <rect x="25" y="55" width="250" height="28" rx="10" fill="#dc5336"/>
+                                <text x="150" y="73" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">Geleneksel Islah (Ex-Situ / Yoğun)</text>
+                                <rect x="25" y="95" width="250" height="190" rx="12" fill="#fee2e2" stroke="#fca5a5"/>
+                                <text x="45" y="125" fill="#991b1b" font-size="11" font-weight="bold">✖ Kazı, Toprak Yıkama, Termal Yakma</text>
+                                <text x="45" y="155" fill="#b91c1c" font-size="11" font-weight="bold">✖ Çok Yüksek Enerji (29–60 kWh/m³)</text>
+                                <text x="45" y="185" fill="#b91c1c" font-size="11" font-weight="bold">✖ İkincil Atıksu & Katı Atık Transferi</text>
+                                <text x="45" y="215" fill="#b91c1c" font-size="11" font-weight="bold">✖ Toprak Yapısı ve Mikrobiyota Kaybı</text>
+                                <rect x="45" y="235" width="210" height="35" rx="8" fill="#78350f"/>
+                                <text x="150" y="257" fill="#fef3c7" font-size="10" text-anchor="middle">Ekosistem Tahribatı & Yüksek Maliyet</text>
+                                <!-- VS Rozeti -->
+                                <circle cx="300" cy="175" r="20" fill="#143d2b"/>
+                                <text x="300" y="180" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">VS</text>
+                                <!-- Sağ Taraf: BEK -->
+                                <rect x="325" y="55" width="250" height="28" rx="10" fill="#047857"/>
+                                <text x="450" y="73" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">Biyo-Elektrokinetik (BEK - In-Situ)</text>
+                                <rect x="325" y="95" width="250" height="190" rx="12" fill="#dcfce7" stroke="#86efac"/>
+                                <text x="345" y="125" fill="#065f46" font-size="11" font-weight="bold">✔ Yerinde Arıtım (Kazı Gerektirmez)</text>
+                                <text x="345" y="155" fill="#047857" font-size="11" font-weight="bold">✔ %80 Enerji Tasarrufu (4.8–13 kWh/m³)</text>
+                                <text x="345" y="185" fill="#047857" font-size="11" font-weight="bold">✔ Sıfır İkincil Atık Akışı (PRB Entegre)</text>
+                                <text x="345" y="215" fill="#047857" font-size="11" font-weight="bold">✔ Korunmuş Toprak Sağlığı & Verimlilik</text>
+                                <rect x="345" y="235" width="210" height="35" rx="8" fill="#14532d"/>
+                                <text x="450" y="257" fill="#bbf7d0" font-size="10" text-anchor="middle">Sürdürülebilir Kapalı Döngü Restorasyon</text>
+                                <!-- Alt Bant -->
+                                <rect x="25" y="302" width="550" height="48" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+                                <text x="120" y="330" fill="#065f46" font-size="11" font-weight="bold" text-anchor="middle">⚡ Düşük Enerji</text>
+                                <text x="300" y="330" fill="#065f46" font-size="11" font-weight="bold" text-anchor="middle">♻️ Sıfır İkincil Atık</text>
+                                <text x="480" y="330" fill="#065f46" font-size="11" font-weight="bold" text-anchor="middle">🌱 Sağlıklı Toprak</text>
+                            </svg>
+                            <span class="absolute bottom-2 right-2 bg-slate-900/80 text-white text-[10px] px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition"><i class="fa-solid fa-expand mr-1"></i>Büyüt</span>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-sm text-slate-900 dark:text-white">3. Geleneksel Yöntemler vs. BEK</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Ex-situ kazı/yıkama yöntemleri ile in-situ BEK sisteminin enerji, atık ve toprak yapısı kıyaslaması.</p>
+                        </div>
+                    </div>
+
+                    <!-- Grafik 4: Toprak Arıtımı ve Temiz Su Sistemi (SMFC + PRB) -->
+                    <div onclick="openGraphicModal('graphic-4')" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-dynamic-accent transition">
+                        <div class="relative bg-slate-950 p-3 aspect-[16/10] flex items-center justify-center overflow-hidden">
+                            <svg id="graphic-4" viewBox="0 0 600 370" class="w-full h-full rounded-xl">
+                                <rect width="600" height="370" fill="#0f172a"/>
+                                <text x="300" y="25" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">SMFC Dizisi ve Geçirgen Reaktif Bariyer (PRB) Entegrasyonu</text>
+                                <!-- Yüzey ve SMFC Hücreleri -->
+                                <rect x="25" y="85" width="550" height="8" fill="#16a34a"/>
+                                <rect x="55" y="42" width="190" height="32" rx="6" fill="#0f766e" stroke="#5eead4"/>
+                                <text x="150" y="62" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">SMFC Dizisi (Biyo-Elektrik Üretimi)</text>
+                                <rect x="65" y="80" width="28" height="45" rx="4" fill="#334155" stroke="#38bdf8"/>
+                                <rect x="115" y="80" width="28" height="45" rx="4" fill="#334155" stroke="#38bdf8"/>
+                                <rect x="165" y="80" width="28" height="45" rx="4" fill="#334155" stroke="#38bdf8"/>
+                                <rect x="215" y="80" width="28" height="45" rx="4" fill="#334155" stroke="#38bdf8"/>
+                                <path d="M79 125 H229" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4 3"/>
+                                <!-- Kirli Toprak ve Yeraltı Suyu -->
+                                <rect x="25" y="93" width="550" height="145" fill="#452c1e"/>
+                                <rect x="25" y="238" width="550" height="72" fill="#0369a1"/>
+                                <!-- Kirletici Bulutu -->
+                                <rect x="35" y="145" width="320" height="75" rx="15" fill="#ea580c" opacity="0.45"/>
+                                <text x="145" y="182" fill="#fed7aa" font-size="11" font-weight="bold" text-anchor="middle">Kirletici Bulutu (Ağır Metal & TPH) &rarr;</text>
+                                <text x="165" y="278" fill="#bae6fd" font-size="11" font-weight="bold" text-anchor="middle">Kirlenmiş Yeraltı Suyu &rarr;</text>
+                                <!-- PRB Duvarı -->
+                                <rect x="370" y="85" width="52" height="225" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+                                <rect x="376" y="90" width="20" height="215" fill="#090d16"/>
+                                <rect x="398" y="90" width="18" height="215" fill="#cbd5e1"/>
+                                <rect x="355" y="42" width="195" height="32" rx="6" fill="#0f766e" stroke="#5eead4"/>
+                                <text x="452" y="62" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">PRB (Biyokömür + Reaktif Medya)</text>
+                                <!-- Yakalanan Kirleticiler -->
+                                <circle cx="378" cy="175" r="5" fill="#f97316"/>
+                                <circle cx="382" cy="195" r="5" fill="#f97316"/>
+                                <circle cx="378" cy="265" r="5" fill="#f97316"/>
+                                <text x="498" y="185" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">Kirleticiler Tutulur</text>
+                                <!-- Temiz Su Çıkışı -->
+                                <text x="500" y="278" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">Temiz Su &rarr;</text>
+                                <!-- Alt Formül -->
+                                <rect x="25" y="322" width="550" height="34" rx="8" fill="#1e293b" stroke="#334155"/>
+                                <text x="300" y="343" fill="#6ee7b7" font-size="11" font-weight="bold" text-anchor="middle">Elektroaktif Bakteri + Biyokömür + Reaktif Medya = Pasif In-Situ Arıtım</text>
+                            </svg>
+                            <span class="absolute bottom-2 right-2 bg-slate-900/80 text-white text-[10px] px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition"><i class="fa-solid fa-expand mr-1"></i>Büyüt</span>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-sm text-slate-900 dark:text-white">4. SMFC & PRB Yeraltı Suyu Sistemi</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Şebekeden bağımsız biyo-elektrik üretimi ve geçirgen reaktif bariyerle temiz yeraltı suyu çıkışı.</p>
+                        </div>
+                    </div>
+
+                    <!-- Grafik 5: Toprak Gözenek Suyu ve Biyokömür Mekanizmaları -->
+                    <div onclick="openGraphicModal('graphic-5')" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-dynamic-accent transition">
+                        <div class="relative bg-slate-950 p-3 aspect-[16/10] flex items-center justify-center overflow-hidden">
+                            <svg id="graphic-5" viewBox="0 0 600 370" class="w-full h-full rounded-xl">
+                                <rect width="600" height="370" fill="#0c192c"/>
+                                <text x="300" y="25" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">Gözenek Suyu, Biyokömür Tutunması ve Uzun Vadeli Kararlılık</text>
+                                <!-- Gözenekli Biyokömür Çekirdeği -->
+                                <ellipse cx="235" cy="190" rx="115" ry="85" fill="#1e293b" stroke="#84cc16" stroke-width="5"/>
+                                <circle cx="195" cy="165" r="14" fill="#0f172a"/><circle cx="240" cy="155" r="16" fill="#0f172a"/>
+                                <circle cx="280" cy="175" r="13" fill="#0f172a"/><circle cx="215" cy="215" r="15" fill="#0f172a"/>
+                                <circle cx="265" cy="220" r="14" fill="#0f172a"/>
+                                <!-- Adsorbe Ağır Metaller -->
+                                <circle cx="185" cy="175" r="13" fill="#eab308"/><text x="185" y="179" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">Pb</text>
+                                <circle cx="222" cy="152" r="13" fill="#eab308"/><text x="222" y="156" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">Cd</text>
+                                <circle cx="262" cy="168" r="13" fill="#eab308"/><text x="262" y="172" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">As</text>
+                                <circle cx="225" cy="205" r="13" fill="#eab308"/><text x="225" y="209" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">Cr</text>
+                                <!-- Etiket Kutuları -->
+                                <rect x="20" y="45" width="145" height="32" rx="6" fill="#0f766e"/><text x="92" y="65" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">Toprak Gözenek Suyu</text>
+                                <rect x="195" y="45" width="150" height="32" rx="6" fill="#0f766e"/><text x="270" y="65" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">Biyofilm & EPS Katmanı</text>
+                                <rect x="20" y="125" width="120" height="34" rx="6" fill="#0f766e"/><text x="80" y="146" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">Ağır Metaller</text>
+                                <rect x="20" y="215" width="120" height="34" rx="6" fill="#0f766e"/><text x="80" y="236" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">Organik (PAH)</text>
+                                <rect x="145" y="292" width="180" height="28" rx="6" fill="#0f766e"/><text x="235" y="310" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">Biyokömür / Aktif Karbon</text>
+                                <!-- Sağ Panel: Uzun Vadeli Kararlılık -->
+                                <rect x="385" y="45" width="195" height="275" rx="10" fill="#f8fafc"/>
+                                <rect x="385" y="45" width="195" height="34" rx="8" fill="#14532d"/>
+                                <text x="482" y="66" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">Uzun Vadeli Kararlılık</text>
+                                <text x="405" y="108" fill="#0f172a" font-size="11" font-weight="bold">💧 pH Aralığı: ≈ 4 – 10 ✔</text>
+                                <text x="405" y="148" fill="#0f172a" font-size="11" font-weight="bold">🌡️ Sıcaklık: ≈ 5 – 40 °C ✔</text>
+                                <text x="405" y="188" fill="#0f172a" font-size="11" font-weight="bold">⚛️ İyonik Güç: Değişken ✔</text>
+                                <text x="405" y="228" fill="#0f172a" font-size="11" font-weight="bold">⚡ Redoks: Anoksik-Oksik ✔</text>
+                                <text x="405" y="268" fill="#0f172a" font-size="11" font-weight="bold">⏳ Kalıcılık: On Yıllar ✔</text>
+                                <text x="405" y="302" fill="#b45309" font-size="10" font-weight="bold">⚠️ DOC Rekabetine Dirençli</text>
+                            </svg>
+                            <span class="absolute bottom-2 right-2 bg-slate-900/80 text-white text-[10px] px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition"><i class="fa-solid fa-expand mr-1"></i>Büyüt</span>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-sm text-slate-900 dark:text-white">5. Gözenek Suyu & Biyokömür Kararlılığı</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Biyokömür gözeneklerinde ağır metal/PAH tutulması, DOC rekabeti ve pH 4–10 aralığında kalıcılık.</p>
+                        </div>
+                    </div>
+
+                    <!-- Grafik 6: Performans Metrikleri ve Mind Map Özeti -->
+                    <div onclick="openGraphicModal('graphic-6')" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-dynamic-accent transition">
+                        <div class="relative bg-slate-950 p-3 aspect-[16/10] flex items-center justify-center overflow-hidden">
+                            <svg id="graphic-6" viewBox="0 0 600 370" class="w-full h-full rounded-xl">
+                                <rect width="600" height="370" fill="#f8fafc"/>
+                                <text x="300" y="26" fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle">BEK Sistem Avantajları ve Enerji / TPH Performans Grafiği</text>
+                                <!-- Sol Grafik: Enerji Tüketimi Bar Chart -->
+                                <rect x="30" y="45" width="250" height="200" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+                                <text x="155" y="68" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">Enerji Tüketimi (kWh/m³)</text>
+                                <!-- Bar 1: Geleneksel EK -->
+                                <rect x="65" y="95" width="55" height="115" rx="4" fill="#475569"/>
+                                <text x="92" y="88" fill="#334155" font-size="10" font-weight="bold" text-anchor="middle">29–60</text>
+                                <text x="92" y="226" fill="#334155" font-size="10" font-weight="bold" text-anchor="middle">Geleneksel EK</text>
+                                <!-- Bar 2: BEK -->
+                                <rect x="175" y="175" width="55" height="35" rx="4" fill="#10b981"/>
+                                <text x="202" y="168" fill="#047857" font-size="10" font-weight="bold" text-anchor="middle">4.8–13</text>
+                                <text x="202" y="226" fill="#047857" font-size="10" font-weight="bold" text-anchor="middle">BEK Hibrit</text>
+                                <!-- Sağ Grafik: %90+ Petrol Giderimi Halka Grafiği -->
+                                <rect x="310" y="45" width="260" height="200" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+                                <circle cx="440" cy="135" r="56" fill="none" stroke="#cbd5e1" stroke-width="12"/>
+                                <circle cx="440" cy="135" r="56" fill="none" stroke="#10b981" stroke-width="12" stroke-dasharray="315 360" transform="rotate(-90 440 135)"/>
+                                <text x="440" y="128" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">PETROL GİDERİMİ</text>
+                                <text x="440" y="152" fill="#047857" font-size="22" font-weight="bold" text-anchor="middle">90+ %</text>
+                                <text x="440" y="218" fill="#334155" font-size="10" text-anchor="middle">Elektroaktif Mikroorganizma Sinerjisi</text>
+                                <!-- Alt Özet Tablosu -->
+                                <rect x="30" y="260" width="540" height="90" rx="10" fill="#1e293b"/>
+                                <text x="120" y="285" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">METRİK</text>
+                                <text x="300" y="285" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">GELENEKSEL EK</text>
+                                <text x="480" y="285" fill="#6ee7b7" font-size="10" font-weight="bold" text-anchor="middle">BİYO-ELEKTROKİNETİK (BEK)</text>
+                                <line x1="45" y1="294" x2="555" y2="294" stroke="#334155"/>
+                                <text x="120" y="314" fill="#f8fafc" font-size="10" text-anchor="middle">Voltaj Gradyanı</text>
+                                <text x="300" y="314" fill="#cbd5e1" font-size="10" text-anchor="middle">Yüksek (20–200 V/m)</text>
+                                <text x="480" y="314" fill="#6ee7b7" font-size="10" font-weight="bold" text-anchor="middle">Düşük / Optimum (~1.0 V/cm)</text>
+                                <text x="120" y="336" fill="#f8fafc" font-size="10" text-anchor="middle">TPH Giderim Verimi</text>
+                                <text x="300" y="336" fill="#cbd5e1" font-size="10" text-anchor="middle">Düşük / Orta (%15 – %60)</text>
+                                <text x="480" y="336" fill="#6ee7b7" font-size="10" font-weight="bold" text-anchor="middle">Çok Yüksek (%70 – &gt;%90)</text>
+                            </svg>
+                            <span class="absolute bottom-2 right-2 bg-slate-900/80 text-white text-[10px] px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition"><i class="fa-solid fa-expand mr-1"></i>Büyüt</span>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-sm text-slate-900 dark:text-white">6. Performans & Enerji Karşılaştırması</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Geleneksel EK ve BEK sistemlerinin enerji tüketimi (kWh/m³) ve %90+ petrol giderim grafiği.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Bölüm 1: Geleneksel Yöntemlerin Çıkmazı ve EK Kütle Transfer Mekanizmaları -->
+        <section id="mekanizmalar" class="layout-section py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-dynamic-accent font-semibold text-sm uppercase tracking-wider">1. Stratejik Temeller</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2">Killi Topraklarda Elektrokinetik Kütle Transfer Mekanizmaları</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base">
+                    Düşük geçirgenlikli killi zeminlerde fiziksel toprak yıkama veya kazı-depolama yöntemleri başarısız olur. Elektrik alanı ise kil matrisini bozmadan kirleticileri hareket ettiren görünmez bir hidrolik pompa görevi görür.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <!-- Elektromigrasyon -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-arrows-left-right"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">1. Elektromigrasyon</h3>
+                    <div class="text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-md inline-block my-2">
+                        Hız: 3.625 × 10⁻⁴ cm² V⁻¹ s⁻¹
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                        Uygulanan elektrik alanı altında çözünmüş iyonik türlerin zıt yüklü elektrotlara göçüdür. İyonik mobilitesi yüksek türlerde kütle transferinin ana sürükleyicisidir.
+                    </p>
+                    <div class="border-t border-slate-100 dark:border-slate-800 pt-3 text-xs space-y-1">
+                        <div class="flex justify-between"><span class="text-slate-500">Katota Göç:</span> <span class="font-semibold text-slate-800 dark:text-slate-200">Cd²⁺, Pb²⁺, Cu²⁺, Zn²⁺, Ni²⁺</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">Anoda Göç:</span> <span class="font-semibold text-slate-800 dark:text-slate-200">Cr₂O₇²⁻, AsO₄³⁻</span></div>
+                    </div>
+                </div>
+
+                <!-- Elektro-osmoz -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-water"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">2. Elektro-osmoz</h3>
+                    <div class="text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-md inline-block my-2">
+                        Hız: 0.16 – 0.26 cm² V⁻¹ h⁻¹
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                        Toprak taneciklerinin yüzeyindeki elektrik çift katman etkisiyle gözenek sıvısının anottan katoda doğru net viskoz sürüklenmesidir.
+                    </p>
+                    <div class="border-t border-slate-100 dark:border-slate-800 pt-3 text-xs space-y-1">
+                        <div class="flex justify-between"><span class="text-slate-500">Hedef Türler:</span> <span class="font-semibold text-slate-800 dark:text-slate-200">Yüksüz Kompleksler & PAH/TPH</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">Kritik Rol:</span> <span class="font-semibold text-slate-800 dark:text-slate-200">İnce taneli kil gözenekleri</span></div>
+                    </div>
+                </div>
+
+                <!-- Elektroforez -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-dynamic-accent flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-braille"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">3. Elektroforez</h3>
+                    <div class="text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-md inline-block my-2">
+                        Akım yoğunluğu & Zeta potansiyeline bağlı
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                        Elektrik alanı etkisiyle yüklü kolloidal taneciklerin, misellerin ve bunlara adsorbe olmuş hidrofobik kirleticilerin sıvı faz içinde hareket etmesidir.
+                    </p>
+                    <div class="border-t border-slate-100 dark:border-slate-800 pt-3 text-xs space-y-1">
+                        <div class="flex justify-between"><span class="text-slate-500">Hedef Türler:</span> <span class="font-semibold text-slate-800 dark:text-slate-200">Yüklü Kolloidler & Bakteriler</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">Biyo-Etki:</span> <span class="font-semibold text-slate-800 dark:text-slate-200">Besin ve bakteri dağılımı</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Geleneksel Yöntemler vs BEK Kıyaslama Tablosu -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                <div class="p-6 bg-slate-900 dark:bg-slate-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800">
+                    <div>
+                        <h3 class="font-bold text-lg">Geleneksel Islah Yöntemlerinin Çıkmazı ve BEK Üstünlüğü</h3>
+                        <p class="text-xs text-slate-400">Kaynak belgelerdeki saha uygunluğu, maliyet ve ikincil atık kıyaslaması</p>
+                    </div>
+                    <span class="text-xs bg-dynamic-accent text-slate-950 px-3 py-1 rounded-full font-bold self-start sm:self-auto">In-Situ Çözüm</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700">
+                                <th class="p-4 font-semibold">Islah Teknolojisi</th>
+                                <th class="p-4 font-semibold">Killi Zeminde Verim</th>
+                                <th class="p-4 font-semibold">Yerinde (In-Situ)</th>
+                                <th class="p-4 font-semibold">İkincil Atık ve Çevresel Etki</th>
+                                <th class="p-4 font-semibold">Maliyet & Enerji</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                                <td class="p-4 font-semibold text-slate-900 dark:text-white">Kazı ve Depolama</td>
+                                <td class="p-4 text-red-500"><i class="fa-solid fa-xmark mr-1"></i> Uygulanamaz</td>
+                                <td class="p-4 text-red-500"><i class="fa-solid fa-xmark mr-1"></i> Hayır (Ex-situ)</td>
+                                <td class="p-4 text-slate-600 dark:text-slate-400">Katı atık transferi, ekosistem yıkımı, yeniden kirlenme riski</td>
+                                <td class="p-4 text-slate-600 dark:text-slate-400">Çok yüksek maliyet</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                                <td class="p-4 font-semibold text-slate-900 dark:text-white">Toprak Yıkama</td>
+                                <td class="p-4 text-red-500"><i class="fa-solid fa-xmark mr-1"></i> Başarısız</td>
+                                <td class="p-4 text-amber-500"><i class="fa-solid fa-minus mr-1"></i> Kısmen</td>
+                                <td class="p-4 text-slate-600 dark:text-slate-400">Büyük hacimde ağır metal ve sürfaktan içeren ikincil atıksu</td>
+                                <td class="p-4 text-slate-600 dark:text-slate-400">Yüksek reaktif & işletme maliyeti</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                                <td class="p-4 font-semibold text-slate-900 dark:text-white">Termal Desorpsiyon</td>
+                                <td class="p-4 text-amber-500"><i class="fa-solid fa-check mr-1"></i> Organiklerde yüksek</td>
+                                <td class="p-4 text-red-500"><i class="fa-solid fa-xmark mr-1"></i> Derinde zor</td>
+                                <td class="p-4 text-slate-600 dark:text-slate-400">Toprak mikrobiyatasını yok eder, yoğun gaz emisyonu üretir</td>
+                                <td class="p-4 text-slate-600 dark:text-slate-400">Çok yüksek enerji & maliyet</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                                <td class="p-4 font-semibold text-slate-900 dark:text-white">Sadece Biyoremediasyon</td>
+                                <td class="p-4 text-amber-500"><i class="fa-solid fa-clock mr-1"></i> Çok Yavaş</td>
+                                <td class="p-4 text-dynamic-accent"><i class="fa-solid fa-check mr-1"></i> Evet</td>
+                                <td class="p-4 text-slate-600 dark:text-slate-400">Düşük biyo-yararlanım nedeniyle killi matriste kısıtlı</td>
+                                <td class="p-4 text-slate-600 dark:text-slate-400">Düşük maliyet, uzun süre</td>
+                            </tr>
+                            <tr class="bg-emerald-500/10">
+                                <td class="p-4 font-bold text-slate-900 dark:text-white">Biyo-Elektrokinetik (BEK) & PRB</td>
+                                <td class="p-4 text-dynamic-accent font-bold"><i class="fa-solid fa-check-double mr-1"></i> Çok Yüksek (&gt;%90)</td>
+                                <td class="p-4 text-dynamic-accent font-bold"><i class="fa-solid fa-check mr-1"></i> Evet (Tam In-Situ)</td>
+                                <td class="p-4 text-slate-800 dark:text-slate-200 font-medium">Minimum/Sıfır ikincil atık; kirleticiler PRB'de tutulur</td>
+                                <td class="p-4 text-dynamic-accent font-bold">Düşük enerji (4.8–13 kWh/m³)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bölüm 2: Operasyonel Parametre Optimizasyonu ve pH Gradyan Krizi -->
+        <section id="parametreler" class="layout-section py-16 bg-slate-100 dark:bg-slate-900/60 border-y border-slate-200 dark:border-slate-800 transition-colors">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-dynamic-accent font-semibold text-sm uppercase tracking-wider">2. Operasyonel Mühendislik</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2">Voltaj Gradyanı Simülatörü ve "pH Gradyan Krizi" Çözümleri</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base">
+                        Aşırı yüksek voltaj bakteri hücre zarlarında geri dönüşsüz elektroporasyona yol açarken, katottaki yüksek pH ağır metallerin hidroksit olarak çökelip gözenekleri tıkamasına neden olur.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- İnteraktif Voltaj Gradyanı Optimizasyon Aracı -->
+                    <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Voltaj Gradyanı Optimizasyon Aracı</h3>
+                                <span id="voltage-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-dynamic-accent">Optimum Eşik</span>
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">
+                                Uygulanan elektrik alan şiddetini (V/cm) kaydırarak mikrobiyal canlılık, enerji tüketimi ve arıtım kinetiği üzerindeki etkisini inceleyin.
+                            </p>
+
+                            <div class="mb-6">
+                                <div class="flex justify-between text-sm font-semibold mb-2">
+                                    <span>Voltaj Gradyanı:</span>
+                                    <span id="voltage-display" class="text-dynamic-accent font-mono text-lg">1.00 V/cm</span>
+                                </div>
+                                <input type="range" id="voltage-slider" min="0.2" max="2.5" step="0.05" value="1.0" class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer">
+                                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                    <span>0.2 V/cm (Düşük)</span>
+                                    <span class="text-dynamic-accent font-bold">1.0 V/cm (Optimum)</span>
+                                    <span>2.5 V/cm (Elektroporasyon Riski)</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-3 mb-6">
+                                <div class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-center">
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Mikrobiyal Canlılık</div>
+                                    <div id="viability-val" class="text-lg font-bold text-dynamic-accent mt-1">%96</div>
+                                </div>
+                                <div class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-center">
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Enerji Tüketimi</div>
+                                    <div id="energy-val" class="text-lg font-bold text-slate-800 dark:text-white mt-1">8.5 kWh/m³</div>
+                                </div>
+                                <div class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-center">
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">TOC / TPH Verimi</div>
+                                    <div id="efficiency-val" class="text-lg font-bold text-amber-500 mt-1">%73 - %89</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="voltage-feedback" class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-slate-800 dark:text-slate-200 leading-relaxed">
+                            <strong>Stratejik Durum (1.0 V/cm):</strong> Biyolojik BEK sistemleri için altın standarttır. Hücre zarlarına zarar vermeden kütle transferini maksimize eder ve geleneksel EK'ya (29–60 kWh/m³) kıyasla işletim maliyetlerini (OPEX) %75'e kadar düşürür.
+                        </div>
+                    </div>
+
+                    <!-- pH Gradyan Krizi ve Asimetrik AC Çözümleri -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-flask-vial text-red-500"></i> Geleneksel EK'nın Sınırı: "pH Gradyan Krizi"
+                            </h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mb-4">
+                                Su elektrolizi anotta asit cephesi (<code class="bg-red-500/15 text-red-500 px-1 rounded">H⁺, pH ~2</code>), katotta alkali cephesi (<code class="bg-blue-500/15 text-blue-400 px-1 rounded">OH⁻, pH ~12</code>) oluşturur. Katot yakınında pH kritik eşikleri aştığında metaller hidroksit halinde çökelir:
+                            </p>
+                            <div class="grid grid-cols-3 gap-2 text-center mb-4">
+                                <div class="p-2.5 rounded-lg bg-red-500/10 border border-red-500/20">
+                                    <div class="font-bold text-red-500 text-sm">Kurşun (Pb)</div>
+                                    <div class="text-xs text-slate-600 dark:text-slate-300">Çökelme: <strong>pH &gt; 5.2</strong></div>
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20">
+                                    <div class="font-bold text-amber-500 text-sm">Bakır (Cu)</div>
+                                    <div class="text-xs text-slate-600 dark:text-slate-300">Çökelme: <strong>pH &gt; 5.5</strong></div>
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-orange-500/10 border border-orange-500/20">
+                                    <div class="font-bold text-orange-500 text-sm">Çinko (Zn)</div>
+                                    <div class="text-xs text-slate-600 dark:text-slate-300">Çökelme: <strong>pH &gt; 6.2</strong></div>
+                                </div>
+                            </div>
+                            <div class="text-xs bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
+                                <strong>Mühendislik Önleme Protokolü:</strong> Anot-katot elektrolit sirkülasyonu (pH 12'den 8'e düşüş), Sitrik Asit şelatlaması, <strong>0.01M Na₂CO₃</strong> tamponu (PCE giderimini %31'den %99'a çıkarır) ve pH 7.0–8.0 aralığını koruyan otomatik palslı yıkama.
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Asimetrik AC & Kutuplaşma Değişimi</h3>
+                                <span class="text-xs font-mono bg-amber-500/15 text-amber-500 px-2.5 py-0.5 rounded-full">+5V (0.5ms) / -10V (2.0ms)</span>
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mb-3">
+                                Sabit DC yerine asimetrik alternatif akım dalga formu uygulanarak asit/baz cephelerinin çarpışması önlenir:
+                            </p>
+                            <ul class="text-xs text-slate-700 dark:text-slate-300 space-y-2">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-check text-dynamic-accent mt-0.5"></i>
+                                    <span><strong>Yüksek Metal Giderimi:</strong> Cr giderimini %87'den <strong>%99'a</strong> çıkarır (1200 mg/kg &rarr; 30 mg/kg, 24 saatte); çamurlardan %97 Cd ve %93 Pb giderimi sağlar.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-check text-dynamic-accent mt-0.5"></i>
+                                    <span><strong>Toprak Besin Koruması:</strong> Ca²⁺, K⁺, Mg²⁺, Na⁺ gibi doğal besin katyonları indirgenmeden toprakta kalır, tarımsal verimlilik korunur.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bölüm 3: Biyo-Nano Arayüz, SMFC ve PRB İnovasyonları -->
+        <section id="inovasyonlar" class="layout-section py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-dynamic-accent font-semibold text-sm uppercase tracking-wider">3. Nihai Sinerji: Elektro-Biyo-Nano</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2">Elektroaktif Mikrobiyota, Manyetik Nano-Kompozitler ve SMFC</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base">
+                    Fiziksel taşıma, mikrobiyal elektron transferi (EET) ve manyetik grafen oksit tuzaklarının birleşimiyle toprağı kendi enerjisini üreten yaşayan bir reaktöre dönüştüren üç temel inovasyon.
+                </p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                <div class="flex flex-wrap border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60">
+                    <button onclick="switchTab('tab-eam')" id="btn-tab-eam" class="tab-btn flex-1 py-4 px-4 text-sm font-bold text-dynamic-accent border-b-2 border-dynamic-accent bg-white dark:bg-slate-900 transition">
+                        <i class="fa-solid fa-bacterium mr-1.5"></i> Elektroaktif Mikrobiyota (EAM)
+                    </button>
+                    <button onclick="switchTab('tab-nano')" id="btn-tab-nano" class="tab-btn flex-1 py-4 px-4 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+                        <i class="fa-solid fa-atom mr-1.5"></i> Fe₃O₄-GO & PRB Bariyerleri
+                    </button>
+                    <button onclick="switchTab('tab-smfc')" id="btn-tab-smfc" class="tab-btn flex-1 py-4 px-4 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+                        <i class="fa-solid fa-battery-full mr-1.5"></i> Toprak Mikrobiyal Yakıt Hücresi (SMFC)
+                    </button>
+                </div>
+
+                <!-- Sekme 1: Elektroaktif Mikrobiyota -->
+                <div id="tab-eam" class="tab-content p-6 sm:p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-5 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                            <h4 class="font-bold text-slate-900 dark:text-white text-base mb-1">Geobacter ve Shewanella Türleri</h4>
+                            <span class="text-xs font-semibold text-dynamic-accent block mb-2">Hücre Dışı Elektron Transferi (EET)</span>
+                            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                                Organik kirleticilerin (dizel, TPH, fenol) oksidasyonu sırasında açığa çıkan elektronları doğrudan veya elektron mekikleriyle anoda ileterek "nefes alırlar". Elektrik alanı mikrobiyal metabolizmayı hızlandırarak hidrokarbon parçalanmasını maksimize eder.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-amber-500/10 border border-amber-500/20">
+                            <h4 class="font-bold text-slate-900 dark:text-white text-base mb-1">Acidithiobacillus ferrooxidans</h4>
+                            <span class="text-xs font-semibold text-amber-500 block mb-2">Fe³⁺/Fe²⁺ Redoks Döngüsü & Cr(VI) İndirgemesi</span>
+                            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                                Elektrik alanı altında sürekli rejenere edilen Fe³⁺/Fe²⁺ çifti ve sitokrom c redüktaz enzimi sinerjisiyle yüksek toksik <strong>Cr(VI)</strong>'yı çözünmeyen <strong>Cr(III)</strong>'e indirger. pH 2.0 ortamı yaratarak abiyotik kontrollere göre &gt;%50 daha yüksek Cr giderimi sağlar.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-sky-500/10 border border-sky-500/20">
+                            <h4 class="font-bold text-slate-900 dark:text-white text-base mb-1">Sporosarcina pasteurii & Bacillus spp.</h4>
+                            <span class="text-xs font-semibold text-sky-400 block mb-2">Mikrobiyolojik Kalsit Çökelmesi (MICP)</span>
+                            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                                Spor oluşturan bu dirençli bakteriler, üreaz enzim aktivitesiyle toksik ağır metalleri (As, Pb, Cd, Cr, Cu) kararlı kalsiyum/metal karbonat mineralleri halinde çöktürerek toprak matrisine kalıcı olarak kilitler.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-purple-500/10 border border-purple-500/20">
+                            <h4 class="font-bold text-slate-900 dark:text-white text-base mb-1">Pseudomonas spp.</h4>
+                            <span class="text-xs font-semibold text-purple-400 block mb-2">Karmaşık Hidrokarbon ve Pestisit Yıkımı</span>
+                            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                                Kalıcı pestisitlerin ve çok halkalı aromatik hidrokarbon (PAH) zincirlerinin enzimatik halkalarının kırılmasında yüksek metabolik adaptasyon ve biyo-sürfaktan üretimi sergiler.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sekme 2: Nano-Kompozitler ve PRB -->
+                <div id="tab-nano" class="tab-content hidden p-6 sm:p-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-7 space-y-4">
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white">Karbon İkilemi ve Manyetik Fe₃O₄-GO Çözümü</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Standart aktif karbon zamanla Çözünmüş Organik Karbon (DOC) tarafından tıkanarak kapasite kaybeder. <strong>Manyetik Manyetit-Grafen Oksit (Fe₃O₄-GO)</strong> nano-kompoziti ise üç temel avantaj sunar:
+                            </p>
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-dynamic-accent text-slate-950 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</span>
+                                    <span><strong>Geniş Adsorpsiyon Yüzeyi:</strong> Oksijenli fonksiyonel gruplar (-OH, -COOH) ağır metal iyonlarını ve PAH'ları yüksek kapasiteyle tutar.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-dynamic-accent text-slate-950 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</span>
+                                    <span><strong>EPS Etkileşimi:</strong> Grafen oksit tabakaları bakterilerin salgıladığı Hücre Dışı Polimerik Maddeler (EPS) ile birleşerek elektron iletim direncini düşürür.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-dynamic-accent text-slate-950 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</span>
+                                    <span><strong>Manyetik Geri Kazanım:</strong> Fe₃O₄ çekirdeği biyokütle kaybını önler ve doygunluğa ulaşan materyalin manyetik olarak geri kazanılmasını sağlar.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-5 bg-slate-50 dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3">
+                            <h5 class="font-bold text-sm text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-700 pb-2">Reaktif Filtre Medyaları (RFM)</h5>
+                            <div class="text-xs space-y-2.5 text-slate-700 dark:text-slate-300">
+                                <div><span class="font-bold text-dynamic-accent">Kompost Destekli RFM:</span> Zn, Cd, Mn iyonlarında %51.6–72.1 giderim; Pb (%28.2) ve Cu (%29.1) immobilizasyonu.</div>
+                                <div><span class="font-bold text-dynamic-accent">Siyah Çay Atığı & Demir Cürufu (BTW/PIS):</span> Göç eden ağır metaller için düşük maliyetli reaktif tuzak.</div>
+                                <div><span class="font-bold text-dynamic-accent">Polianilin/Aktif Karbon Lifleri (P-PANI/ACF):</span> Cd²⁺ elektro-adsorpsiyon kapasitesini maksimize eder.</div>
+                                <div><span class="font-bold text-dynamic-accent">β-Siklodekstrin Modifiyeli Biyokömür:</span> Atık pamuktan üretilir; hem ağır metalleri şelatlar hem hidrofobik organikleri yakalar.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sekme 3: SMFC -->
+                <div id="tab-smfc" class="tab-content hidden p-6 sm:p-8">
+                    <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white">Toprak Mikrobiyal Yakıt Hücreleri (SMFC): Kirlilikten Enerjiye</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-400">Toprağa %2 karbon fiber veya biyokömür ilavesi omik direnci kırarak güç yoğunluğunu 81 mW/m²'den 304 mW/m²'ye çıkarır.</p>
+                        </div>
+                        <span class="text-xs font-bold bg-amber-500/15 text-amber-500 px-3 py-1 rounded-full">Şebekeden Bağımsız Arıtım</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700">
+                                    <th class="p-3 font-semibold">SMFC Konfigürasyonu</th>
+                                    <th class="p-3 font-semibold">Elektrot / Modifikasyon</th>
+                                    <th class="p-3 font-semibold">Maks. Güç / Akım</th>
+                                    <th class="p-3 font-semibold">TPH Giderimi (SMFC vs. Kontrol)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                <tr>
+                                    <td class="p-3 font-medium">U-Tipi Soil-MFC</td>
+                                    <td class="p-3 text-slate-600 dark:text-slate-400">Standart Elektrot</td>
+                                    <td class="p-3 font-mono">0.85 mW/m²</td>
+                                    <td class="p-3 text-dynamic-accent font-semibold">%15 vs. %7 (25 Gün)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-medium">Yatay Çoklu Anotlu</td>
+                                    <td class="p-3 text-slate-600 dark:text-slate-400">4 Katmanlı Karbon Ağ / Paslanmaz Çelik</td>
+                                    <td class="p-3 font-mono">833 C (Toplam Yük)</td>
+                                    <td class="p-3 text-dynamic-accent font-semibold">%22 vs. %6 (135 Gün)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-medium">Kolon Tipi SMFC</td>
+                                    <td class="p-3 text-slate-600 dark:text-slate-400">Grafit Çubuk Anot</td>
+                                    <td class="p-3 font-mono">17.3 mW/m²</td>
+                                    <td class="p-3 text-dynamic-accent font-semibold">%30–44 vs. %16 (110 Gün)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-medium">Kolon Tipi (Hava Katotlu)</td>
+                                    <td class="p-3 text-slate-600 dark:text-slate-400">Karbon Bez / Aktif Karbon Katot</td>
+                                    <td class="p-3 font-mono">132 ± 17 mW/m²</td>
+                                    <td class="p-3 text-dynamic-accent font-semibold">%52 Artış (182 Gün)</td>
+                                </tr>
+                                <tr class="bg-emerald-500/10">
+                                    <td class="p-3 font-bold">Çoklu Anotlu (Tuzlu-Alkali)</td>
+                                    <td class="p-3">Karbon Ağ + %2 Karbon Fiber Katkısı</td>
+                                    <td class="p-3 font-mono font-bold text-dynamic-accent">304 mW/m²</td>
+                                    <td class="p-3 text-dynamic-accent font-bold">%60 vs. %22 (65 Gün)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-medium">Bambu Kömürlü SMFC</td>
+                                    <td class="p-3 text-slate-600 dark:text-slate-400">Bambu Kömürü Anot / Aktif Karbon</td>
+                                    <td class="p-3 font-mono font-bold text-amber-500">2011.9 mW/m²</td>
+                                    <td class="p-3 text-dynamic-accent font-semibold">Yüksek Güç & Biyo-arıtım</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-medium">Glikoz Destekli SMFC</td>
+                                    <td class="p-3 text-slate-600 dark:text-slate-400">Grafit Lif Keçe (3m Derinlik)</td>
+                                    <td class="p-3 font-mono font-bold text-amber-500">2122 mW/m²</td>
+                                    <td class="p-3 text-dynamic-accent font-semibold">İleri Seviye Derin Islah</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bölüm 4: Karşılaştırmalı Performans Verileri ve Literatür Matrisi -->
+        <section id="veriler" class="layout-section py-16 bg-slate-900 dark:bg-slate-950 text-white border-y border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-dynamic-accent font-semibold text-sm uppercase tracking-wider">4. Kanıtlanmış Literatür Bulguları</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold mt-2">Kirletici Bazlı Arıtım Başarı Oranları (BEK vs. Tekil EK)</h2>
+                    <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                        Biyo-elektrokinetik sinerji, tekil elektrokinetik uygulamalara kıyasla karmaşık organik ve inorganik kirleticilerde arıtma verimini 6 katına kadar çıkarmaktadır.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12">
+                    <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 text-center">
+                        <div class="w-20 h-20 mx-auto rounded-full border-4 border-dynamic-accent flex items-center justify-center text-2xl font-display font-extrabold text-dynamic-accent mb-3">
+                            %99
+                        </div>
+                        <h4 class="font-bold text-white text-sm sm:text-base">PAHs & PCE</h4>
+                        <p class="text-xs text-slate-400 mt-1">Bitki-Mikrobiyal Sistem (PMES) & 0.01M Na₂CO₃ Tamponlu BEK</p>
+                    </div>
+                    <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 text-center">
+                        <div class="w-20 h-20 mx-auto rounded-full border-4 border-dynamic-accent flex items-center justify-center text-2xl font-display font-extrabold text-dynamic-accent mb-3">
+                            %99
+                        </div>
+                        <h4 class="font-bold text-white text-sm sm:text-base">Cr(VI) İndirgeme</h4>
+                        <p class="text-xs text-slate-400 mt-1">Asimetrik AC + Polianilin Elektrot (24 Saatte 30 mg/kg Sınırı)</p>
+                    </div>
+                    <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 text-center">
+                        <div class="w-20 h-20 mx-auto rounded-full border-4 border-amber-400 flex items-center justify-center text-2xl font-display font-extrabold text-amber-400 mb-3">
+                            %84
+                        </div>
+                        <h4 class="font-bold text-white text-sm sm:text-base">Dizel (TPH)</h4>
+                        <p class="text-xs text-slate-400 mt-1">Yapay Kil Toprak, 2.0 V/cm, Titanyum Elektrot (4 Günde)</p>
+                    </div>
+                    <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 text-center">
+                        <div class="w-20 h-20 mx-auto rounded-full border-4 border-sky-400 flex items-center justify-center text-2xl font-display font-extrabold text-sky-400 mb-3">
+                            %73
+                        </div>
+                        <h4 class="font-bold text-white text-sm sm:text-base">2,4-Diklorofenol</h4>
+                        <p class="text-xs text-slate-400 mt-1">Kutuplaşma Değişimi + Kolon Grafit Elektrot (15 Günde)</p>
+                    </div>
+                </div>
+
+                <!-- Filtrelenebilir Detaylı Literatür Kıyaslama Tablosu -->
+                <div class="bg-slate-800 rounded-2xl border border-slate-700 overflow-hidden">
+                    <div class="p-5 border-b border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <h3 class="font-bold text-white text-base">Deneysel BEK vs. Tekil EK Karşılaştırma Matrisi</h3>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <button onclick="filterTable('all', this)" class="filter-btn px-3 py-1.5 rounded-lg bg-dynamic-accent text-slate-950 font-bold">Tümü</button>
+                            <button onclick="filterTable('tph', this)" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-700 text-slate-300 hover:bg-slate-600">TPH & Dizel</button>
+                            <button onclick="filterTable('pah', this)" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-700 text-slate-300 hover:bg-slate-600">PAH & Fenol</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-900/60 text-slate-300 border-b border-slate-700">
+                                    <th class="p-4">Kirletici Türü</th>
+                                    <th class="p-4">Toprak & Operasyon Şartları</th>
+                                    <th class="p-4">BEK Verimi</th>
+                                    <th class="p-4">Tekil EK Verimi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="literature-tbody" class="divide-y divide-slate-700/70">
+                                <tr data-cat="tph" class="hover:bg-slate-700/30">
+                                    <td class="p-4 font-semibold text-amber-300">TPH (Petrol Hidrokarbonları)</td>
+                                    <td class="p-4 text-slate-300">Doğal Kumsu Toprak, 1.0 V/cm, Grafit elektrot, 25 Gün</td>
+                                    <td class="p-4 font-bold text-dynamic-accent">%73</td>
+                                    <td class="p-4 text-slate-400">%31</td>
+                                </tr>
+                                <tr data-cat="tph" class="hover:bg-slate-700/30">
+                                    <td class="p-4 font-semibold text-amber-300">TPH</td>
+                                    <td class="p-4 text-slate-300">Doğal Kumsu Toprak, 0.48 V/cm, Paslanmaz çelik, 700 Saat</td>
+                                    <td class="p-4 font-bold text-dynamic-accent">%89</td>
+                                    <td class="p-4 text-slate-400">%25</td>
+                                </tr>
+                                <tr data-cat="tph" class="hover:bg-slate-700/30">
+                                    <td class="p-4 font-semibold text-amber-300">TPH</td>
+                                    <td class="p-4 text-slate-300">Yapay Karışım, 2.0 V/cm, Pt-Ti Anot / Karbon Katot, pH 8.0, 30 Gün</td>
+                                    <td class="p-4 font-bold text-dynamic-accent">%80</td>
+                                    <td class="p-4 text-red-400">Giderim Yok</td>
+                                </tr>
+                                <tr data-cat="pah" class="hover:bg-slate-700/30">
+                                    <td class="p-4 font-semibold text-sky-300">PAH (Piren vb.)</td>
+                                    <td class="p-4 text-slate-300">Yapay Killi/Siltli/Kumsu Toprak, 1.0 V/cm, Grafit, 140 Gün</td>
+                                    <td class="p-4 font-bold text-dynamic-accent">%92</td>
+                                    <td class="p-4 text-slate-400">%67</td>
+                                </tr>
+                                <tr data-cat="tph" class="hover:bg-slate-700/30">
+                                    <td class="p-4 font-semibold text-amber-300">Dizel</td>
+                                    <td class="p-4 text-slate-300">Yapay Kumsu Toprak, 0.83 mA/cm², Elektrolit devirdaimi, 8 Gün</td>
+                                    <td class="p-4 font-bold text-dynamic-accent">%50–60</td>
+                                    <td class="p-4 text-slate-400">%0.5–2</td>
+                                </tr>
+                                <tr data-cat="tph" class="hover:bg-slate-700/30">
+                                    <td class="p-4 font-semibold text-amber-300">Dizel</td>
+                                    <td class="p-4 text-slate-300">Yapay Kil Toprak, 2.0 V/cm, Titanyum elektrot, 4 Gün</td>
+                                    <td class="p-4 font-bold text-dynamic-accent">%84</td>
+                                    <td class="p-4 text-slate-400">%67</td>
+                                </tr>
+                                <tr data-cat="pah" class="hover:bg-slate-700/30">
+                                    <td class="p-4 font-semibold text-sky-300">Perkloroetilen (PCE)</td>
+                                    <td class="p-4 text-slate-300">Yapay Kumsu Toprak, 1.0 V/cm, 0.01M Na₂CO₃ tamponu, 10 Gün</td>
+                                    <td class="p-4 font-bold text-dynamic-accent">%99</td>
+                                    <td class="p-4 text-slate-400">%31</td>
+                                </tr>
+                                <tr data-cat="pah" class="hover:bg-slate-700/30">
+                                    <td class="p-4 font-semibold text-sky-300">Fenantren</td>
+                                    <td class="p-4 text-slate-300">Yapay Kil Toprak, 1.0 V/cm, Grafit plaka, Polarite değişimi, 20 Gün</td>
+                                    <td class="p-4 font-bold text-dynamic-accent">&gt;%80</td>
+                                    <td class="p-4 text-slate-400">&lt;%20</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bölüm 5: Saha Uygulama Riskleri, Yaşlanma ve Kalıcılık Standartları -->
+        <section id="saha" class="layout-section py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-dynamic-accent font-semibold text-sm uppercase tracking-wider">5. Ölçeklenebilirlik & Kalıcılık</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2">Laboratuvardan Sahaya Geçiş Riskleri ve Kalıcılık (Permanence)</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base">
+                    Saha ölçeğinde doğal jeolojik heterojenlik, karbon matris yaşlanması ve uzun vadeli yeniden mobilizasyon risklerinin yönetimi için mühendislik protokolleri.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="w-10 h-10 rounded-lg bg-red-500/15 text-red-500 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 dark:text-white text-base mb-2">Jeolojik & İyonik Saha Engelleri</h3>
+                    <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-2.5 leading-relaxed">
+                        <li><strong>Kaya ve Çakıl Varlığı:</strong> Elektrik alan sürekliliğini bozar ve akım yollarını saptırır.</li>
+                        <li><strong>Hedef Dışı İyon Rekabeti:</strong> Aşırı Ca²⁺, Na⁺, Cl⁻ iyonları elektromigrasyon kapasitesini tüketir.</li>
+                        <li><strong>Anot Kuruması (Desalination):</strong> Elektro-osmoz anotta tuzsuzlaşma ve kuruma yaratarak toprak direncini aşırı artırır.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="w-10 h-10 rounded-lg bg-amber-500/15 text-amber-500 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 dark:text-white text-base mb-2">Biyokömür Yaşlanması & Kapasite Kaybı</h3>
+                    <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-2.5 leading-relaxed">
+                        <li><strong>Gözenek Tıkanması:</strong> Çözünmüş Organik Karbon (DOC) ve Doğal Organik Maddeler (NOM) adsorpsiyon sahaları için kirleticilerle rekabet eder.</li>
+                        <li><strong>Yeniden Mobilizasyon Riski:</strong> Asit yağmurları veya yeraltı su seviyesi dalgalanmaları adsorbe edilen metalleri tekrar çözebilir.</li>
+                        <li><strong>Hedef:</strong> Serbest gözenek suyu kirletici konsantrasyonunda <strong>%70–95</strong> kalıcı azalma.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-500/15 text-dynamic-accent flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 dark:text-white text-base mb-2">Post-Remediasyon Standartları</h3>
+                    <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-2.5 leading-relaxed">
+                        <li><strong>Uluslararası Protokoller:</strong> GB 36600-2018 (İnşaat) ve GB 15618-2018 (Tarım) standartları sadece toplam konsantrasyona değil, <em>süzülme potansiyeline (leaching)</em> odaklanır.</li>
+                        <li><strong>Gerçek Zamanlı İzleme:</strong> MFC'lerin ürettiği biyo-akım sinyalleri, sahada anlık mikrobiyal aktivite sensörü olarak kullanılır.</li>
+                        <li><strong>Doğrulama:</strong> Hızlandırılmış yaşlandırma ve elüsyon testleri zorunludur.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer class="bg-slate-950 text-slate-300 py-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-leaf text-dynamic-accent text-base"></i>
+                <span class="font-display font-bold text-white">KYR • Biyo-Elektrokinetik Toprak Remediasyonu Portalı</span>
+            </div>
+            <div class="text-slate-400 text-center sm:text-right">
+                Sağlanan teknik strateji belgeleri ve deneysel performans verileri esas alınarak hazırlanmıştır.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bildirim Kutusu (Alert yerine modern toast bildirimi) -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white border border-slate-700 px-4 py-3 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2.5">
+        <i class="fa-solid fa-wand-magic-sparkles text-dynamic-accent"></i>
+        <span id="toast-message">Düzen güncellendi</span>
+    </div>
+
+    <!-- Grafik Tam Ekran İnceleme Modalı -->
+    <div id="graphic-modal" onclick="closeGraphicModal()" class="fixed inset-0 z-[90] hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl">
+            <div class="flex justify-between items-center mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-dynamic-accent">Teknik İnfografik Görünümü</span>
+                <button onclick="closeGraphicModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modal-svg-container" class="w-full overflow-hidden rounded-xl border border-slate-700"></div>
+        </div>
+    </div>
+
+    <!-- İnteraktif JavaScript Mantığı -->
+    <script>
+        // 1. 5 Saniyelik Iron Man Ark Reaktörü Açılış Ekranı Zamanlayıcısı
+        let splashSeconds = 5.0;
+        let splashInterval;
+        const splashScreen = document.getElementById('arc-splash-screen');
+        const splashTimerEl = document.getElementById('splash-timer');
+
+        function startSplashTimer() {
+            clearInterval(splashInterval);
+            splashSeconds = 5.0;
+            splashTimerEl.textContent = '5.0s';
+            splashScreen.style.display = 'flex';
+            // Reflow tetikle
+            void splashScreen.offsetWidth;
+            splashScreen.style.opacity = '1';
+
+            // İlerleme çubuğu animasyonunu sıfırla
+            const loaderBar = splashScreen.querySelector('.loader-bar-anim');
+            if (loaderBar) {
+                loaderBar.style.animation = 'none';
+                void loaderBar.offsetWidth;
+                loaderBar.style.animation = 'progressFill 4.8s linear forwards';
+            }
+
+            splashInterval = setInterval(() => {
+                splashSeconds -= 0.1;
+                if (splashSeconds <= 0) {
+                    closeSplash();
+                } else {
+                    splashTimerEl.textContent = splashSeconds.toFixed(1) + 's';
+                }
+            }, 100);
+        }
+
+        // İlk açılışta başlat
+        startSplashTimer();
+
+        function closeSplash() {
+            clearInterval(splashInterval);
+            splashScreen.style.opacity = '0';
+            setTimeout(() => {
+                splashScreen.style.display = 'none';
+            }, 700);
+        }
+
+        // 0. Yeniden Başlatma Tuşu Fonksiyonu
+        function restartSystem() {
+            // Sayfayı en üste al, renk ve simülasyonu varsayılana sıfırla ve Ark Reaktörü açılışını yeniden oynat
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            document.documentElement.style.setProperty('--accent-color', '#10b981');
+            document.getElementById('accent-color-picker').value = '#10b981';
+            
+            const sliderEl = document.getElementById('voltage-slider');
+            sliderEl.value = 1.0;
+            sliderEl.style.accentColor = '#10b981';
+            sliderEl.dispatchEvent(new Event('input'));
+
+            if (!prbActive) togglePRB();
+            if (pulseActive) togglePulse();
+
+            startSplashTimer();
+        }
+
+        // Grafik Tam Ekran Modal Kontrolleri
+        function openGraphicModal(svgId) {
+            const sourceSvg = document.getElementById(svgId);
+            const modal = document.getElementById('graphic-modal');
+            const container = document.getElementById('modal-svg-container');
+            container.innerHTML = sourceSvg.outerHTML;
+            modal.classList.remove('hidden');
+        }
+
+        function closeGraphicModal() {
+            document.getElementById('graphic-modal').classList.add('hidden');
+        }
+
+        // 2. Koyu / Açık Tema Geçişi
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            html.classList.toggle('dark');
+            
+            if (html.classList.contains('dark')) {
+                icon.className = 'fa-solid fa-sun';
+                showToast('Koyu tema aktif edildi');
+            } else {
+                icon.className = 'fa-solid fa-moon';
+                showToast('Açık tema aktif edildi');
+            }
+        }
+
+        // 3. Direk Renk Ayarlama Slotu
+        const colorPicker = document.getElementById('accent-color-picker');
+        colorPicker.addEventListener('input', (e) => {
+            const newColor = e.target.value;
+            document.documentElement.style.setProperty('--accent-color', newColor);
+            document.getElementById('voltage-slider').style.accentColor = newColor;
+        });
+
+        // 4. Rastgele Sayfa Düzeni (Shuffle Layout) Tuşu
+        function shuffleLayout() {
+            const container = document.getElementById('dynamic-sections-container');
+            const sections = Array.from(container.querySelectorAll('.layout-section'));
+            
+            // Fisher-Yates karıştırma algoritması
+            for (let i = sections.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [sections[i], sections[j]] = [sections[j], sections[i]];
+            }
+
+            // Bölümleri yeni sırayla yerleştir ve kart ızgaralarını çeşitlendir
+            sections.forEach((sec) => {
+                container.appendChild(sec);
+                const grids = sec.querySelectorAll('.md\\:grid-cols-3');
+                grids.forEach(grid => {
+                    const cards = Array.from(grid.children);
+                    cards.sort(() => Math.random() - 0.5).forEach(c => grid.appendChild(c));
+                });
+            });
+
+            showToast('Sayfa bölümleri ve kart düzeni rastgele yenilendi!');
+        }
+
+        // Toast Bildirim Yardımcısı
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        // Mobil Menü Aç/Kapa
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Simülasyon Kontrolleri (PRB ve Asimetrik AC)
+        let prbActive = true;
+        let pulseActive = false;
+
+        function togglePRB() {
+            prbActive = !prbActive;
+            const barrier = document.getElementById('prb-barrier');
+            const btn = document.getElementById('btn-prb');
+            if (prbActive) {
+                barrier.style.opacity = '1';
+                barrier.style.width = '1.5rem';
+                btn.innerHTML = '<i class="fa-solid fa-shield-halved"></i> PRB Bariyeri: Açık';
+                btn.className = 'py-2 px-3 rounded-lg bg-dynamic-accent text-slate-950 font-bold transition flex items-center justify-center gap-1.5';
+            } else {
+                barrier.style.opacity = '0.15';
+                barrier.style.width = '0.5rem';
+                btn.innerHTML = '<i class="fa-solid fa-shield"></i> PRB Bariyeri: Kapalı';
+                btn.className = 'py-2 px-3 rounded-lg bg-slate-800 text-slate-300 font-medium transition flex items-center justify-center gap-1.5 border border-slate-600';
+            }
+        }
+
+        function togglePulse() {
+            pulseActive = !pulseActive;
+            const btn = document.getElementById('btn-pulse');
+            const badge = document.getElementById('sim-status-badge');
+            if (pulseActive) {
+                btn.innerHTML = '<i class="fa-solid fa-bolt"></i> Asimetrik AC: Aktif';
+                btn.className = 'py-2 px-3 rounded-lg bg-amber-500 text-slate-950 font-bold transition flex items-center justify-center gap-1.5';
+                badge.textContent = 'pH Dengeli (+5V/-10V)';
+                badge.className = 'text-xs px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-medium';
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-wave-square"></i> Asimetrik AC Modu';
+                btn.className = 'py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition flex items-center justify-center gap-1.5 border border-slate-600';
+                badge.textContent = 'Sistem Aktif';
+                badge.className = 'text-xs px-2.5 py-1 rounded-full bg-white/10 text-dynamic-accent font-medium';
+            }
+        }
+
+        // Voltaj Gradyanı Slider Etkileşimi
+        const slider = document.getElementById('voltage-slider');
+        const voltageDisplay = document.getElementById('voltage-display');
+        const viabilityVal = document.getElementById('viability-val');
+        const energyVal = document.getElementById('energy-val');
+        const efficiencyVal = document.getElementById('efficiency-val');
+        const voltageBadge = document.getElementById('voltage-badge');
+        const voltageFeedback = document.getElementById('voltage-feedback');
+
+        slider.style.accentColor = '#10b981';
+
+        slider.addEventListener('input', (e) => {
+            const v = parseFloat(e.target.value);
+            voltageDisplay.textContent = v.toFixed(2) + ' V/cm';
+
+            if (v < 0.7) {
+                viabilityVal.textContent = '%99';
+                viabilityVal.className = 'text-lg font-bold text-dynamic-accent mt-1';
+                energyVal.textContent = (v * 6.5).toFixed(1) + ' kWh/m³';
+                efficiencyVal.textContent = '%66 - %70';
+                voltageBadge.textContent = 'Düşük Kinetik';
+                voltageBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-500';
+                voltageFeedback.className = 'p-4 rounded-xl bg-sky-500/10 border border-sky-500/30 text-xs text-slate-800 dark:text-slate-200 leading-relaxed';
+                voltageFeedback.innerHTML = '<strong>Düşük Elektrik Alanı (' + v.toFixed(2) + ' V/cm):</strong> Mikrobiyal canlılık maksimumdadır ve enerji tüketimi çok düşüktür; ancak düşük geçirgenlikli killi topraklarda elektro-osmotik sürüklenme yavaş kalır.';
+            } else if (v <= 1.15) {
+                viabilityVal.textContent = '%96';
+                viabilityVal.className = 'text-lg font-bold text-dynamic-accent mt-1';
+                energyVal.textContent = '8.5 kWh/m³';
+                efficiencyVal.textContent = '%73 - %92';
+                voltageBadge.textContent = 'Optimum Eşik';
+                voltageBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-dynamic-accent';
+                voltageFeedback.className = 'p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-slate-800 dark:text-slate-200 leading-relaxed';
+                voltageFeedback.innerHTML = '<strong>Stratejik Optimum (' + v.toFixed(2) + ' V/cm):</strong> Hücre zarlarına zarar vermeden kütle transferini maksimize eder. Enerji tüketimini 4.8–13 kWh/m³ aralığında tutarak OPEX maliyetlerini %75\'e kadar düşürür.';
+            } else {
+                const viability = Math.max(18, Math.round(96 - (v - 1.15) * 58));
+                viabilityVal.textContent = '%' + viability;
+                viabilityVal.className = 'text-lg font-bold text-red-500 mt-1';
+                energyVal.textContent = Math.round(v * 24) + ' kWh/m³';
+                efficiencyVal.textContent = '%44 (Biyo-Kayıp)';
+                voltageBadge.textContent = 'Elektroporasyon Riski!';
+                voltageBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-red-500/15 text-red-500';
+                voltageFeedback.className = 'p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-slate-800 dark:text-slate-200 leading-relaxed';
+                voltageFeedback.innerHTML = '<strong>Kritik Uyarı (' + v.toFixed(2) + ' V/cm):</strong> 1.0 V/cm eşiğinin aşılması bakteri hücre zarlarında geri dönüşsüz <em>elektroporasyona</em> yol açar. Mikrobiyal popülasyon ölür ve enerji tüketimi 29–60 kWh/m³ bandına fırlar.';
+            }
+        });
+
+        // Sekme Geçişleri (Biyo-Nano / PRB / SMFC)
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn flex-1 py-4 px-4 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.className = 'tab-btn flex-1 py-4 px-4 text-sm font-bold text-dynamic-accent border-b-2 border-dynamic-accent bg-white dark:bg-slate-900 transition';
+        }
+
+        // Literatür Tablosu Filtreleme
+        function filterTable(category, clickedBtn) {
+            const rows = document.querySelectorAll('#literature-tbody tr');
+            rows.forEach(row => {
+                if (category === 'all' || row.dataset.cat === category) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = 'filter-btn px-3 py-1.5 rounded-lg bg-slate-700 text-slate-300 hover:bg-slate-600';
+            });
+            clickedBtn.className = 'filter-btn px-3 py-1.5 rounded-lg bg-dynamic-accent text-slate-950 font-bold';
+        }
+    </script>
+</body>
+</html>
